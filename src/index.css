@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+@theme {
+  --color-electric-lime: #B8FF2E;
+  --color-lime-text: #476800;
+  --color-light-primary: #141413;
+  --color-light-on-primary: #F7F7F5;
+  --color-light-primary-container: #2C2C2A;
+  --color-light-on-primary-container: #F7F7F5;
+  --color-light-secondary: #476800;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #B8FF2E;
+  --color-light-on-secondary-container: #141413;
+  --color-light-tertiary: #476800;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #E3E3DC;
+  --color-light-on-tertiary-container: #141413;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #F7F7F5;
+  --color-light-on-background: #141413;
+  --color-light-surface: #F7F7F5;
+  --color-light-surface-dim: #DADAD6;
+  --color-light-surface-bright: #FFFFFF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F0F0ED;
+  --color-light-surface-container: #E8E8E4;
+  --color-light-surface-container-high: #DFDFDA;
+  --color-light-surface-container-highest: #D6D6D0;
+  --color-light-on-surface: #141413;
+  --color-light-surface-variant: #E3E3DC;
+  --color-light-on-surface-variant: #4A4A46;
+  --color-light-outline: #6E6E69;
+  --color-light-outline-variant: #D4D4CE;
+  --color-light-inverse-surface: #141413;
+  --color-light-inverse-on-surface: #F7F7F5;
+  --color-light-inverse-primary: #B8FF2E;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-section-lg: 96px;
+  --spacing-page-margin: 48px;
+
+  --font-display: "Cal Sans", sans-serif;
+  --font-headline: "Cal Sans", sans-serif;
+  --font-title: "Cal Sans", sans-serif;
+  --font-body: "Google Sans Flex", sans-serif;
+  --font-label: "Google Sans Flex", sans-serif;
+  --font-mono: "Google Sans Flex", monospace;
+
+  --transition-duration-state-change: 180ms;
+  --transition-duration-surface-enter: 320ms;
+  --transition-duration-surface-exit: 200ms;
+
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-surface-exit: ease-in;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-ticker {
+  animation: ticker-scroll 42s linear infinite;
+  will-change: transform;
+}
+
+.animate-ticker-slow {
+  animation: ticker-scroll 48s linear infinite;
+  will-change: transform;
+}
+
+.ticker-wrap:hover .animate-ticker,
+.ticker-wrap:hover .animate-ticker-slow {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker,
+  .animate-ticker-slow {
+    animation: none;
+  }
+}
+
+/* React Bits ScrollReveal */
+:where(.scroll-reveal) {
+  margin: 0;
+}
+
+:where(.scroll-reveal-text) {
+  display: block;
+  font-size: clamp(1.6rem, 4vw, 3rem);
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.scroll-reveal-word,
+.scroll-reveal-piece {
+  display: inline-block;
+}
+
+/* Floating Liquid Glass Navigation Bar */
+.liquid-dock-track {
+  background: #070707;
+  box-shadow:
+    0 14px 36px -8px rgba(0, 0, 0, 0.42),
+    0 4px 12px -2px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.liquid-glass-lens {
+  border-radius: 34px;
+  backdrop-filter: blur(10px) saturate(180%) brightness(1.04);
+  -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(1.04);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(235, 242, 248, 0.14) 13%,
+      rgba(8, 8, 8, 0.56) 22%,
+      rgba(6, 6, 6, 0.68) 50%,
+      rgba(8, 8, 8, 0.56) 78%,
+      rgba(235, 242, 248, 0.14) 87%,
+      rgba(255, 255, 255, 0.24) 100%
+    );
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  box-shadow:
+    0 14px 32px -6px rgba(0, 0, 0, 0.34),
+    0 4px 10px -2px rgba(0, 0, 0, 0.2),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.94),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.9),
+    inset 2.5px 0 4px rgba(255, 255, 255, 0.36),
+    inset -2.5px 0 4px rgba(255, 255, 255, 0.4),
+    inset 0 22px 16px -14px rgba(0, 0, 0, 0.5),
+    inset 0 -22px 16px -14px rgba(0, 0, 0, 0.5);
+}
+
+.liquid-glass-caustic-top {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(218, 232, 242, 0.44) 55%,
+      rgba(170, 200, 224, 0.12) 100%
+    );
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    0 2px 5px rgba(0, 0, 0, 0.65);
+}
+
+.liquid-glass-caustic-bottom {
+  background:
+    linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.76) 0%,
+      rgba(222, 232, 238, 0.46) 55%,
+      rgba(180, 202, 216, 0.14) 100%
+    );
+  box-shadow:
+    inset 0 -1px 1.5px rgba(255, 255, 255, 0.96),
+    0 -2px 5px rgba(0, 0, 0, 0.65);
+}
+
+.liquid-glass-chromatic-ring {
+  border-radius: 33px;
+  background:
+    radial-gradient(36% 24% at 18% 8%, rgba(152, 214, 255, 0.42), transparent 70%),
+    radial-gradient(36% 24% at 82% 8%, rgba(152, 214, 255, 0.36), transparent 70%),
+    radial-gradient(36% 24% at 18% 92%, rgba(255, 255, 255, 0.36), transparent 70%),
+    radial-gradient(36% 24% at 82% 92%, rgba(190, 225, 255, 0.32), transparent 70%);
+}
+
+.liquid-icon-glow {
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.65))
+    drop-shadow(0 0 18px rgba(255, 255, 255, 0.28));
+}
+

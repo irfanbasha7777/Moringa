@@ -1,0 +1,8 @@
+{
+  "name": "SILVA — Ceremonial Organic Moringa",
+  "description": "Single-origin, shade-dried ceremonial organic moringa powder storefront and ritual guide.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
